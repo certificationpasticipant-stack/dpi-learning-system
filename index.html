@@ -251,6 +251,8 @@ function renderMaterialMedia(m){
  if(m.pdfUrl){html+=`<div class="module-video"><h4>Dokumen Modul</h4><iframe src="${m.pdfUrl}#toolbar=1" title="Dokumen ${escapeHtml(m.title||'Modul')}" style="width:100%;height:650px;border:1px solid #dbe3ed;border-radius:10px;background:#fff"></iframe><p><a href="${m.pdfUrl}" target="_blank" rel="noopener">Buka PDF di tab baru</a></p></div>`;}
  return html;
 }
+const banner = `<div class="mandatory-form-alert" role="alert" style="background:#fff1f2;border:3px solid #dc2626;color:#b91c1c;border-radius:12px;padding:18px 20px;margin:16px 0;text-align:center;font-weight:900;font-size:clamp(22px,3vw,32px);letter-spacing:.5px">WAJIB DIISI<div style="font-size:15px;font-weight:650;letter-spacing:0;margin-top:6px">Isi dan kirim Google Form ini terlebih dahulu. Setelah selesai, kembali ke halaman LMS dan tekan tombol konfirmasi untuk melanjutkan.</div></div>`;
+
 function renderLearningFlow(){
  let c=courses[currentCourseIndex]||{};
  let p=learningProgress[currentCourseIndex]||{step:0,modulesDone:[]};
@@ -273,7 +275,7 @@ function renderLearningFlow(){
   action=`<div class="notice" style="white-space:pre-wrap;line-height:1.7">${escapeHtml(termsText)}</div>`+(c.termsPdf?`<div class="flow-module" style="padding:12px;margin-top:12px"><h4>Guide Book Peserta Pelatihan Online</h4><iframe src="${c.termsPdf}#toolbar=1" title="Guide Book Ketentuan Pelatihan" style="width:100%;height:620px;border:1px solid #dbe3ed;border-radius:10px;background:#fff"></iframe><p><a href="${c.termsPdf}" target="_blank" rel="noopener">Buka dokumen di tab baru</a></p></div>`:'')+(reviewing?`<div class="notice">Kamu sedang membaca ulang ketentuan. Centang persetujuan untuk kembali ke tahap berikutnya.</div>`:'')+`<label style="display:flex;gap:9px;align-items:flex-start;margin:14px 0"><input id="termsAgree" type="checkbox" style="width:auto;margin-top:4px"><span>Saya telah membaca dan menyetujui ketentuan pelatihan.</span></label><button class="btn blue" onclick="completeTerms()">Setuju & Lanjutkan →</button>`;
  }else if(s.key==='pretest'||s.key==='posttest'){
   let url=s.key==='pretest'?c.pretest:c.posttest;
-  action=`<div class="flow-actions"><button class="btn" onclick="openTrainingForm('${s.key}')">Buka Google Form →</button>${reviewing?'':`<button class="btn blue" onclick="confirmFormSubmitted('${s.key}')">Saya sudah mengirim jawaban</button>`}</div><small style="display:block;color:#64748b;margin-top:9px">${reviewing?'Peserta sedang melihat kembali tahap yang sudah diselesaikan.':'Untuk demo, peserta mengonfirmasi setelah mengirim GForm. Verifikasi otomatis membutuhkan integrasi Google Sheets.'}</small>`;
+  action=`${banner}<div class="flow-actions"><button class="btn" onclick="openTrainingForm('${s.key}')">Buka Google Form →</button>${reviewing?'':`<button class="btn blue" onclick="confirmFormSubmitted('${s.key}')">Saya sudah mengirim jawaban</button>`}</div><small style="display:block;color:#64748b;margin-top:9px">${reviewing?'Peserta sedang melihat kembali tahap yang sudah diselesaikan.':'Mohon pastikan formulir telah diisi dan dikirim sebelum menekan tombol konfirmasi.'}</small>`;
   if(!url) action=`<div class="notice">Link ${s.key==='pretest'?'Pre-Test':'Post-Test'} belum ditambahkan Admin Training.</div><div class="flow-actions"><button class="btn blue" onclick="alert('Admin perlu menambahkan link Google Forms terlebih dahulu.')">Lanjut setelah link tersedia</button></div>`;
  }else if(s.key==='materials'){
   let mods=c.modules||[];
@@ -282,14 +284,14 @@ function renderLearningFlow(){
    let idx=reviewing?Math.min(moduleViewIndex[currentCourseIndex]||0,mods.length-1):Math.min(p.modulesDone.length,mods.length-1);
    moduleViewIndex[currentCourseIndex]=idx;
    let m=mods[idx],last=idx===mods.length-1;
-   action=`<div class="flow-module" style="padding:18px"><div style="color:#f58220;font-weight:800;font-size:13px;margin-bottom:8px">MODUL ${idx+1} DARI ${mods.length}</div><h3 style="margin:0 0 12px">${escapeHtml(m.title||'Modul '+(idx+1))}</h3><div class="reading-content">${escapeHtml(m.reading||'Bahan bacaan belum ditambahkan oleh admin.')}</div>${renderMaterialMedia(m)}<div class="flow-actions">${reviewing?`<button class="btn blue" onclick="browseReviewModule(${idx+1})">${last?'Selanjutnya →':'Modul Berikutnya →'}</button>`:`<button class="btn blue" onclick="completeSequentialModule(${idx})">${last?'Selesaikan Materi & Lanjutkan →':'Modul Berikutnya →'}</button>`}</div></div>`;
+   action=`<div class="flow-module" style="padding:18px"><div style="color:#f58220;font-weight:800;font-size:13px;margin-bottom:8px">MODUL ${idx+1} DARI ${mods.length}</div><h3 style="margin:0 0 12px">${escapeHtml(m.title||'Modul '+(idx+1))}</h3><div style="background:#fff7ed;border-left:5px solid #f58220;padding:14px 16px;border-radius:8px;margin:12px 0 18px;color:#7c2d12;font-weight:650;line-height:1.6">Mohon baca dan pelajari seluruh materi pada modul ini dengan saksama. Perhatikan setiap penjelasan, video, dan dokumen yang tersedia. Pastikan Anda memahami materi sebelum melanjutkan ke modul berikutnya.</div><div class="reading-content">${escapeHtml(m.reading||'Bahan bacaan belum ditambahkan oleh admin.')}</div>${renderMaterialMedia(m)}<div class="flow-actions">${reviewing?`<button class="btn blue" onclick="browseReviewModule(${idx+1})">${last?'Selanjutnya →':'Modul Berikutnya →'}</button>`:`<button class="btn blue" onclick="completeSequentialModule(${idx})">${last?'Selesaikan Materi & Lanjutkan →':'Modul Berikutnya →'}</button>`}</div></div>`;
    if(reviewing) action='<div class="notice">Mode baca ulang: pelajari modul satu per satu menggunakan tombol Modul Berikutnya.</div>'+action;
   }
  }else if(['reflection','attendance','hr22'].includes(s.key)){
   let labels={reflection:'Refleksi Pembelajaran',attendance:'Absensi Pelatihan',hr22:'Evaluasi Pelatihan HR.22'};
   let url=c[s.key]||'';
   action=url
-   ? `<div class="flow-actions"><button class="btn" onclick="openConfiguredForm('${s.key}')">Buka ${labels[s.key]} (Google Form) →</button>${reviewing?'':`<button class="btn blue" onclick="confirmConfiguredForm('${s.key}')">Saya sudah mengirim jawaban</button>`}</div><small style="display:block;color:#64748b;margin-top:9px">Setelah mengirim Google Form, kembali ke halaman ini dan konfirmasi untuk melanjutkan.</small>`
+   ? `${banner}<div class="flow-actions"><button class="btn" onclick="openConfiguredForm('${s.key}')">Buka ${labels[s.key]} (Google Form) →</button>${reviewing?'':`<button class="btn blue" onclick="confirmConfiguredForm('${s.key}')">Saya sudah mengirim jawaban</button>`}</div><small style="display:block;color:#64748b;margin-top:9px">Setelah mengirim Google Form, kembali ke halaman ini dan konfirmasi untuk melanjutkan.</small>`
    : `<div class="notice">Link ${labels[s.key]} belum ditambahkan Admin Training. Tahap ini belum dapat dikerjakan peserta.</div>`;
  }else if(s.key==='credo'){
   let flyer=c.credoFlyerUrl||'', uploaded=p.credoVideoName||'';
@@ -297,7 +299,7 @@ function renderLearningFlow(){
   ${flyer?`<div style="text-align:center;margin:12px 0"><img src="${flyer}" alt="Flyer petunjuk Komitmen Kredo" style="max-width:100%;max-height:620px;object-fit:contain;border:1px solid #e2e8f0;border-radius:12px"></div>`:`<div class="notice">Flyer petunjuk belum diunggah Admin Training.</div>`}
   ${reviewing?`<div class="notice">Status pengumpulan: ${uploaded?'Sudah mengunggah video — '+escapeHtml(uploaded):'Belum mengunggah video'}</div>`:`<div class="notice">Baca flyer terlebih dahulu, buat video sesuai petunjuk, lalu unggah video.</div><label style="display:block;margin-top:12px;font-weight:700">Upload Video Komitmen Kredo</label><input id="credoVideoUpload" type="file" accept="video/*"><div class="flow-actions"><button class="btn blue" onclick="submitCredoVideo()">Kirim Video Komitmen Kredo →</button></div>`}`;
 }
- area.innerHTML=`<div class="flow-stage"><span class="flow-status ${reviewing?'done':'active'}">${reviewing?'Riwayat tahap selesai':'Tahap aktif'}</span><h3>${s.title}</h3><p>${s.desc}</p>${action}<div class="flow-actions" style="border-top:1px solid #e7edf5;padding-top:14px;margin-top:16px">${step>0?`<button class="btn outline" onclick="reviewLearningStep(${step-1})">← Kembali ke Tahap Sebelumnya</button>`:''}${reviewing&&step>0?`<button class="btn blue" onclick="reviewLearningStep(${p.step})">Selanjutnya →</button>`:''}</div></div>${reviewing?'':`<div class="flow-stage flow-locked"><h3>Tahap berikutnya terkunci</h3><p>Selesaikan tahap aktif untuk membuka tahapan selanjutnya.</p></div>`}`;
+ area.innerHTML=`<div class="flow-stage"><span class="flow-status ${reviewing?'done':'active'}">${reviewing?'Riwayat tahap selesai':'Tahap aktif'}</span><h3>${s.title}</h3><p>${s.desc}</p>${action}<div class="flow-actions" style="border-top:1px solid #e7edf5;padding-top:14px;margin-top:16px">${step>0?`<button class="btn outline" onclick="reviewLearningStep(${step-1})">← Kembali ke Tahap Sebelumnya</button>`:''}${reviewing&&step<p.step?`<button class="btn blue" onclick="reviewLearningStep(${step+1})">Selanjutnya →</button>`:''}</div></div>${reviewing?'':`<div class="flow-stage flow-locked"><h3>Tahap berikutnya terkunci</h3><p>Selesaikan tahap aktif untuk membuka tahapan selanjutnya.</p></div>`}`;
 }
 function submitCredoVideo(){
  const file=document.getElementById('credoVideoUpload')?.files?.[0];
@@ -351,7 +353,8 @@ function reviewLearningStep(step){let p=learningProgress[currentCourseIndex]||{s
 function completeTerms(){
  if(!document.getElementById('termsAgree')?.checked){alert('Centang persetujuan ketentuan terlebih dahulu.');return}
  let p=learningProgress[currentCourseIndex]||(learningProgress[currentCourseIndex]={step:0,modulesDone:[]});
- p.step=Math.max(p.step,1);learningViewStep[currentCourseIndex]=p.step;renderLearningFlow();
+ const wasReviewing=(learningViewStep[currentCourseIndex]??p.step)<p.step;
+ p.step=Math.max(p.step,1);learningViewStep[currentCourseIndex]=wasReviewing?Math.min(1,p.step):p.step;renderLearningFlow();
 }
 function confirmFormSubmitted(kind){
  let p=learningProgress[currentCourseIndex], expected=kind==='pretest'?1:3;
