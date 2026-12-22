@@ -188,13 +188,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
  <div class="path">
  <div class="step"><b>01 • SEBELUM BELAJAR</b><span>Ketentuan Pelatihan</span><small>5 menit</small></div><span class="path-arrow" aria-hidden="true">›</span>
  <div class="step"><b>02</b><span>Pre-Test</span><small>30 menit</small></div><span class="path-arrow" aria-hidden="true">›</span>
- <div class="step"><b>03</b><span>(Absensi Pelatihan 09.00–10.00)</span></div><span class="path-arrow" aria-hidden="true">›</span>
+ <div class="step"><b>03</b><span>Absen Masuk Pelatihan (09.00–10.00)</span></div><span class="path-arrow" aria-hidden="true">›</span>
  <div class="step"><b>04</b><span>Modul 1</span><small>5 menit</small></div><span class="path-arrow" aria-hidden="true">›</span>
  <div class="step"><b>05</b><span>Modul 2</span><small>10 menit</small></div><span class="path-arrow" aria-hidden="true">›</span>
- <div class="step"><b>06</b><span>(Absensi Pelatihan 10.00–11.00)</span></div><span class="path-arrow" aria-hidden="true">›</span>
+ <div class="step"><b>06</b><span>Absen Pelaksanaan Pelatihan (10.00–11.00)</span></div><span class="path-arrow" aria-hidden="true">›</span>
  <div class="step"><b>07</b><span>Modul 3</span><small>60 menit</small></div><span class="path-arrow" aria-hidden="true">›</span>
  <div class="step"><b>08 • SETELAH BELAJAR</b><span>Post-Test</span><small>30 menit</small></div><span class="path-arrow" aria-hidden="true">›</span>
- <div class="step"><b>09</b><span>(Absensi Pelatihan 11.00–12.00)</span></div><span class="path-arrow" aria-hidden="true">›</span>
+ <div class="step"><b>09</b><span>Absen Penutup Pelatihan (11.00–12.00)</span></div><span class="path-arrow" aria-hidden="true">›</span>
  <div class="step"><b>10</b><span>Evaluasi Training</span><small>5 menit</small></div><span class="path-arrow" aria-hidden="true">›</span>
  <div class="step"><b>11 • DUKUNG KAMI</b><span>Follow & Subscribe</span><small>Ikuti media sosial dan YouTube DPI</small></div>
 </div>
@@ -234,10 +234,10 @@ function flowSteps(c){
  return [
   {key:'terms',title:'Ketentuan Pelatihan',desc:'Alokasi waktu: 5 menit. Baca ketentuan pelatihan sampai selesai, kemudian nyatakan persetujuan untuk melanjutkan.'},
   {key:'pretest',title:'Pre-Test',desc:'Alokasi waktu: 30 menit. Kerjakan Pre-Test melalui Google Forms sebelum mempelajari materi.'},
-  {key:'attendance1',title:'Absensi Pelatihan (09.00–10.00)' ,desc:'Silakan lakukan absensi pelatihan pada sesi pukul 09.00–10.00 melalui Google Form.'},
+  {key:'attendance1',title:'Absen Masuk Pelatihan (09.00–10.00)' ,desc:'Silakan lakukan absensi pelatihan pada sesi pukul 09.00–10.00 melalui Google Form.'},
   {key:'materials',title:'Materi Pelatihan',desc:'Pelajari seluruh modul secara berurutan: Modul 1 (5 menit), Modul 2 (10 menit), dan Modul 3 (60 menit).'},
   {key:'posttest',title:'Post-Test',desc:'Alokasi waktu: 30 menit. Kerjakan Post-Test melalui Google Forms setelah seluruh materi selesai dipelajari.'},
-  {key:'attendance',title:'Absensi Pelatihan (11.00–12.00)',desc:'Silakan lakukan absensi pelatihan pada sesi pukul 11.00–12.00 melalui Google Form.'},
+  {key:'attendance',title:'Absen Penutup Pelatihan (11.00–12.00)',desc:'Silakan lakukan absensi pelatihan pada sesi pukul 11.00–12.00 melalui Google Form.'},
    {key:'evaluation',title:'Pengisian Evaluasi Training',desc:'Alokasi waktu: 5 menit. Isi evaluasi training untuk memberikan umpan balik terhadap pelaksanaan pelatihan.'},
   {key:'socials',title:'Follow & Subscribe Media Sosial DPI',desc:'Terima kasih telah mengikuti pelatihan. Yuk, tetap terhubung dengan informasi, kegiatan, dan peluang dari DPI melalui kanal media sosial resmi berikut.'}
  ];
@@ -282,7 +282,7 @@ function renderLearningFlow(){
   let mods=c.modules||[];
   if(!reviewing && p.modulesDone.length===2 && !p.midAttendanceDone){
    let attendanceUrl=c.attendance||'';
-   action=attendanceUrl?`${banner}<p style=\"font-weight:700\">(Absensi Pelatihan 10.00–11.00)</p><div class=\"flow-actions\"><button class=\"btn\" onclick=\"openConfiguredForm('attendance')\">Buka Absensi Pelatihan (Google Form) →</button><button class=\"btn blue\" onclick=\"confirmMidAttendance()\">Saya sudah mengirim absensi</button></div><small style=\"display:block;color:#64748b;margin-top:9px\">Setelah mengirim Google Form, kembali ke LMS dan konfirmasi untuk melanjutkan ke Modul 3.</small>`:`<div class=\"notice\">Link Absensi Pelatihan belum ditambahkan Admin Training.</div>`;
+   action=attendanceUrl?`${banner}<p style=\"font-weight:700\">Absen Pelaksanaan Pelatihan (10.00–11.00)</p><div class=\"flow-actions\"><button class=\"btn\" onclick=\"openConfiguredForm('attendance')\">Buka Absen Pelaksanaan Pelatihan (Google Form) →</button><button class=\"btn blue\" onclick=\"confirmMidAttendance()\">Saya sudah mengirim absensi</button></div><small style=\"display:block;color:#64748b;margin-top:9px\">Setelah mengirim Google Form, kembali ke LMS dan konfirmasi untuk melanjutkan ke Modul 3.</small>`:`<div class=\"notice\">Link Absensi Pelatihan belum ditambahkan Admin Training.</div>`;
   }else{
   if(!mods.length) action='<div class="notice">Materi belum ditambahkan oleh Admin Training.</div>';
   else {
@@ -294,7 +294,7 @@ function renderLearningFlow(){
   }
   }
  }else if(s.key==='attendance1'||s.key==='attendance'||s.key==='evaluation'){
-  let labels={attendance1:'Absensi Pelatihan (09.00–10.00)',attendance:'Absensi Pelatihan (11.00–12.00)',evaluation:'Pengisian Evaluasi Training'};
+  let labels={attendance1:'Absen Masuk Pelatihan (09.00–10.00)',attendance:'Absen Penutup Pelatihan (11.00–12.00)',evaluation:'Pengisian Evaluasi Training'};
   let url=c[s.key==='attendance1'?'attendance':s.key]||'';
   action=url
    ? `${banner}<div class="flow-actions"><button class="btn" onclick="openConfiguredForm('${s.key}')">Buka ${labels[s.key]} (Google Form) →</button>${reviewing?'':`<button class="btn blue" onclick="confirmConfiguredForm('${s.key}')">Saya sudah mengirim jawaban</button>`}</div><small style="display:block;color:#64748b;margin-top:9px">Setelah mengirim Google Form, kembali ke halaman ini dan konfirmasi untuk melanjutkan.</small>`
@@ -344,7 +344,7 @@ function confirmConfiguredForm(kind){
 function confirmMidAttendance(){
  let c=courses[currentCourseIndex]||{},p=learningProgress[currentCourseIndex];
  if(!c.attendance){alert('Link Absensi Pelatihan belum tersedia.');return}
- if(!confirm('Pastikan kamu sudah mengirim Absensi Pelatihan sesi 10.00–11.00. Lanjut ke Modul 3?'))return;
+ if(!confirm('Pastikan kamu sudah mengirim Absen Pelaksanaan Pelatihan sesi 10.00–11.00. Lanjut ke Modul 3?'))return;
  p.midAttendanceDone=true;renderLearningFlow();
 }
 function confirmSocialFollow(){
