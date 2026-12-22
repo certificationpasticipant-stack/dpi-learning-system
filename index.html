@@ -331,13 +331,13 @@ function saveTextResponse(kind){
  p.step++;learningViewStep[currentCourseIndex]=p.step;renderLearningFlow();
 }
 function openConfiguredForm(kind){
- let c=courses[currentCourseIndex]||{},url=c[kind];
+ let c=courses[currentCourseIndex]||{},key=kind==='attendance1'?'attendance':kind,url=c[key];
  if(url&&/^https?:\/\//i.test(url))window.open(url,'_blank','noopener');
  else alert('Admin Training belum menambahkan link Google Form untuk tahap ini.');
 }
 function confirmConfiguredForm(kind){
- let c=courses[currentCourseIndex]||{},p=learningProgress[currentCourseIndex];
- if(!c[kind]){alert('Tahap ini belum memiliki link Google Form dari Admin.');return}
+ let c=courses[currentCourseIndex]||{},p=learningProgress[currentCourseIndex],key=kind==='attendance1'?'attendance':kind;
+ if(!c[key]){alert('Tahap ini belum memiliki link Google Form dari Admin.');return}
  if(!confirm('Pastikan kamu sudah mengirim Google Form. Tandai tahap ini selesai?'))return;
  p.step++;learningViewStep[currentCourseIndex]=p.step;renderLearningFlow();
 }
